@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fritos Test</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Fritos Test Page</h1>
+      <p class="subtitle">Testing fritos("selector").hide(); and .show();</p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Targets</h2>
+        <div class="grid">
+          <div class="box" id="box1">Box 1</div>
+          <div class="box" id="box2">Box 2</div>
+          <div class="box special" id="box3">Box 3 (special)</div>
+          <div class="box" id="box4">Box 4</div>
+        </div>
+        <p class="note">
+          Try hiding <code>.box</code>, <code>#box3</code>, or
+          <code>.special</code>.
+        </p>
+      </section>
+      <section class="card">
+        <h2>Controls</h2>
+        <div class="buttons">
+          <button id="hideAll">Hide all .box</button>
+          <button id="showAll">Show all .box</button>
+          <button id="hideSpecial">Hide #box3</button>
+          <button id="toggleSpecial">Toggle #box3</button>
+          <button id="showForm">Show Form</button>
+        </div>
+      </section>
+      <section>
+        <div class="items">
+          <div class="item">
+            <img src="" alt="" class="item-image" />
+          </div>
+          <div class="item">
+            <img src="" alt="" class="item-image" />
+          </div>
+          <div class="item">
+            <img src="" alt="" class="item-image" />
+          </div>
+        </div>
+      </section>
+      <section>
+        <form id="my-form">
+          <input type="text" id="username" name="username" />
+          <input type="password" id="password" name="password" />
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>Fritos mini-library demo</small>
+    </footer>
+    <script src="fritos.js"></script>
+
+    <script>
+      document.getElementById("hideAll").addEventListener("click", () => {
+        fritos(".box").hide();
+      });
+
+      document.getElementById("showForm").addEventListener("click", () => {
+        fritos("#my-form").hide();
+      });
+
+      const parent = fritos('input[type="password"]').parent();
+
+      console.log(parent);
+    </script>
+  </body>
+</html>
