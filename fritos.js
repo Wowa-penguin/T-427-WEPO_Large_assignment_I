@@ -15,32 +15,56 @@
       });
       return this;
     }
-    parent(arg) {
+    parent(selector) {
       const parentArr = [];
       this.elements.forEach((element) => {
         parentArr.push(element.parentElement);
       });
-      if (arg) {
-        const return_arr = parentArr.filter((element) => element.matches(arg));
+      if (selector) {
+        const return_arr = parentArr.filter((element) =>
+          element.matches(selector),
+        );
         this.elements = return_arr;
       } else {
         this.elements = parentArr;
       }
       return this;
     }
-    ancestor(arg) {
-      // const curParentElement = element.closest(arg);
-      return_arr = [];
-      if (arg) {
-        this.elements.forEach((element) => {
-          return_arr.push(element.closest(arg));
-        });
-      } else {
-        this.elements.forEach((element) => {
-          return_arr.push(element.parentNode);
-        });
+    ancestor(selector) {
+      // todo: make selector work
+      const elementsObject = {};
+      const tempElementsArray = [];
+      let count = 1;
+
+      this.elements.forEach((element) => {
+        let current = element.parentElement;
+        while (current != null) {
+          tempElementsArray.push(current);
+          current = current.parentElement;
+        }
+        elementsObject[`element${count}`] = [...tempElementsArray];
+        count += 1;
+        tempElementsArray.length = 0;
+      });
+
+      const objKeys = Object.keys(elementsObject);
+      let validElementFound = false;
+
+      for (const element of elementsObject[objKeys[0]]) {
+        for (let i = 1; i < objKeys.length; i++) {
+          if (elementsObject[objKeys[i]].includes(element)) {
+            validElementFound = true;
+          } else {
+            validElementFound = false;
+            break;
+          }
+        }
+        if (validElementFound) {
+          this.elements = [element];
+          break;
+        }
       }
-      return return_arr;
+      return this;
     }
   }
   global.fritos = function (selector) {
