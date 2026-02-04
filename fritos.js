@@ -16,19 +16,20 @@
       return this;
     }
     parent(arg) {
-      const return_arr = [];
+      const parentArr = [];
+      this.elements.forEach((element) => {
+        parentArr.push(element.parentElement);
+      });
       if (arg) {
-        this.elements.forEach((element) => {
-          console.log(element.closest(arg));
-        });
+        const return_arr = parentArr.filter((element) => element.matches(arg));
+        this.elements = return_arr;
       } else {
-        this.elements.forEach((element) => {
-          console.log(element.parentNode);
-        });
+        this.elements = parentArr;
       }
-      return return_arr;
+      return this;
     }
     ancestor(arg) {
+      // const curParentElement = element.closest(arg);
       return_arr = [];
       if (arg) {
         this.elements.forEach((element) => {

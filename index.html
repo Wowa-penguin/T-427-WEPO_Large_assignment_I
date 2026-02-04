@@ -37,7 +37,7 @@
         </div>
       </section>
       <section>
-        <div class="items">
+        <div id="items-test" class="items">
           <div class="item">
             <img src="" alt="" class="item-image" />
           </div>
@@ -50,10 +50,12 @@
         </div>
       </section>
       <section>
-        <form id="my-form">
-          <input type="text" id="username" name="username" />
-          <input type="password" id="password" name="password" />
-        </form>
+        <div id="Test-div-to-find">
+          <form id="my-form">
+            <input type="text" id="username" name="username" />
+            <input type="password" id="password" name="password" />
+          </form>
+        </div>
       </section>
     </main>
 
@@ -72,8 +74,10 @@
       });
 
       const parent = fritos('input[type="password"]').parent();
-
+      const unknownParent = fritos("#Test-div-to-find").parent("div");
       console.log(parent);
+
+      console.log(unknownParent);
     </script>
   </body>
 </html>
