@@ -69,6 +69,13 @@
         fritos("#my-form").hide();
       });
 
+      fritos('form .form-group input[type="input"]').onEvent(
+        "input",
+        function (evt) {
+          console.log(evt.target.value);
+        },
+      );
+
       fritos(".moveable-item").animate(
         {
           transform: "translateX(100px)",

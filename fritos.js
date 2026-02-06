@@ -143,7 +143,10 @@
       return this;
     }
     onEvent(eventType, eventFunction) {
-      // todo: Dæmi 8
+      this.elements.forEach((element) => {
+        element.addEventListener(eventType, eventFunction);
+      });
+      return this;
     }
   }
   global.fritos = function (selector) {
