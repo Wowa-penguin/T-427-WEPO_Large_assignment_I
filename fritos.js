@@ -130,8 +130,17 @@
       });
       return this;
     }
-    ﬁnd(selector) {
-      // todo: Dæmi 7
+    find(selector) {
+      const childArr = [];
+      this.elements.forEach((element) => {
+        const childELements = element.querySelectorAll(selector);
+        if (childELements) {
+          childArr.push(...childELements);
+        }
+      });
+      this.elements = childArr;
+
+      return this;
     }
     onEvent(eventType, eventFunction) {
       // todo: Dæmi 8
