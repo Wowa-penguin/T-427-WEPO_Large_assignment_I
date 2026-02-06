@@ -31,7 +31,6 @@
       return this;
     }
     ancestor(selector) {
-      // todo: make selector work
       const elementsObject = {};
       const tempElementsArray = [];
       let count = 1;
@@ -43,28 +42,56 @@
           current = current.parentElement;
         }
         elementsObject[`element${count}`] = [...tempElementsArray];
-        count += 1;
+        count++;
         tempElementsArray.length = 0;
       });
 
       const objKeys = Object.keys(elementsObject);
       let validElementFound = false;
+      let validCount = 0;
+      let validElement;
 
-      for (const element of elementsObject[objKeys[0]]) {
-        for (let i = 1; i < objKeys.length; i++) {
-          if (elementsObject[objKeys[i]].includes(element)) {
-            validElementFound = true;
-          } else {
-            validElementFound = false;
-            break;
+      if (selector) {
+        for (let i = 0; i < objKeys.length; i++) {
+          for (const element of elementsObject[objKeys[i]]) {
+            if (element.parentElement) {
+              if (element.parentElement.localName === selector) {
+                validCount++;
+                validElement = element;
+              }
+            }
           }
         }
-        if (validElementFound) {
-          this.elements = [element];
-          break;
+        if (validCount === objKeys.length) {
+          this.elements = [validElement];
+        }
+      } else {
+        for (const element of elementsObject[objKeys[0]]) {
+          for (let i = 1; i < objKeys.length; i++) {
+            if (elementsObject[objKeys[i]].includes(element)) {
+              validElementFound = true;
+            } else {
+              validElementFound = false;
+              break;
+            }
+            if (validElementFound) {
+              this.elements = [element];
+              break;
+            }
+          }
         }
       }
+
       return this;
+    }
+    animate(selector) {
+      // todo: Dæmi 6
+    }
+    ﬁnd(selector) {
+      // todo: Dæmi 7
+    }
+    onEvent(eventType, eventFunction) {
+      // todo: Dæmi 8
     }
   }
   global.fritos = function (selector) {
