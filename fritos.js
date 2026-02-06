@@ -84,8 +84,51 @@
 
       return this;
     }
-    animate(selector) {
-      // todo: Dæmi 6
+    animate(styleProps, animation) {
+      let styleElement = document.head.querySelector("style");
+      if (!styleElement) {
+        styleElement = document.createElement("style");
+      }
+      const nameNum = Math.round(Math.random() * 10000);
+
+      styleElement.innerHTML += `@keyframes fritosAnimation${nameNum} {\n`;
+      styleElement.innerHTML += "100% {";
+      for (const [key, value] of Object.entries(styleProps)) {
+        styleElement.innerHTML += `${key}: ${value}; `;
+      }
+      styleElement.innerHTML += "}\n}\n";
+
+      styleElement.innerHTML += `.fritosAnimate${nameNum} {\n animation-name: fritosAnimation${nameNum};\n`;
+
+      for (const [key, value] of Object.entries(animation)) {
+        switch (key) {
+          case "duration":
+            styleElement.innerHTML += `animation-duration: ${value}ms;\n`;
+            break;
+          case "delay":
+            styleElement.innerHTML += `animation-delay: ${value};\n`;
+            break;
+          case "easing":
+            styleElement.innerHTML += `animation-timing-function: ${value};\n`;
+            break;
+          case "iterationCount":
+            styleElement.innerHTML += `animation-iteration-count: ${value};\n`;
+            break;
+          case "fillMode":
+            styleElement.innerHTML += `animation-fill-mode: ${value};\n`;
+            break;
+          default:
+            break;
+        }
+      }
+
+      styleElement.innerHTML += "}";
+      document.head.appendChild(styleElement);
+
+      this.elements.forEach((element) => {
+        element.classList.add(`fritosAnimate${nameNum}`);
+      });
+      return this;
     }
     ﬁnd(selector) {
       // todo: Dæmi 7
