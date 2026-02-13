@@ -89,6 +89,7 @@
       if (!styleElement) {
         styleElement = document.createElement("style");
       }
+      // * not the best fix
       const nameNum = Math.round(Math.random() * 10000);
 
       styleElement.innerHTML += `@keyframes fritosAnimation${nameNum} {\n`;
@@ -147,6 +148,56 @@
         element.addEventListener(eventType, eventFunction);
       });
       return this;
+    }
+    remoteCall(url, request) {
+      const controller = new AbortController();
+      const timeoutId = request.timeout
+        ? setTimeout(() => controller.abort(), request.timeout)
+        : null;
+
+      fetch(url, {
+        method: request.method,
+        headers: request.headers,
+        body: request.body,
+      })
+        .then(async (response) => {
+          if (timeoutId) clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+          }
+
+          let data;
+          try {
+            data = await response.json();
+          } catch {
+            data = await response.text();
+          }
+
+          if (typeof request.onSuccess === "function") {
+            request.onSuccess(data);
+          }
+        })
+        .catch((error) => {
+          if (typeof request.onError === "function") {
+            request.onError(error);
+          }
+        });
+    }
+    validation(properties) {
+      // todo:
+    }
+    prune() {
+      // todo:
+    }
+    raise(level) {
+      // todo:
+    }
+    attrs(attributeName, attributeValue) {
+      // todo:
+    }
+    val(value) {
+      // todo:
     }
   }
   global.fritos = function (selector) {

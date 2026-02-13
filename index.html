@@ -76,6 +76,28 @@
         },
       );
 
+      fritos().remoteCall("https://example.com/api", {
+        method: "POST",
+        timeout: 45,
+        headers: {
+          "Accept-Language": "is-IS",
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          id: 1,
+          name: "John Doe",
+        }),
+
+        onSuccess: function (data) {
+          console.log(data);
+        },
+        onError: function (err) {
+          console.error(err);
+        },
+      });
+
       fritos(".moveable-item").animate(
         {
           transform: "translateX(100px)",
