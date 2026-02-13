@@ -76,7 +76,7 @@
       if (!styleElement) {
         styleElement = document.createElement("style");
       }
-      // * not the best fix
+      // * I am aware that this propose a potential error, but it is highly unlikely
       const nameNum = Math.round(Math.random() * 10000);
 
       styleElement.innerHTML += `@keyframes fritosAnimation${nameNum} {\n`;
