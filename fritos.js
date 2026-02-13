@@ -228,7 +228,13 @@
       return this;
     }
     attrs(attributeName, attributeValue) {
-      // todo:
+      this.elements.forEach((element) => {
+        try {
+          element.attributes[attributeName].nodeValue = attributeValue;
+        } catch {
+          element.setAttribute(attributeName, attributeValue);
+        }
+      });
     }
     val(value) {
       // todo:

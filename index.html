@@ -44,29 +44,19 @@
       </section>
       <form action="">
         <div class="form-group">
-          <div class="form-group-2">
-            <input type="text" name="input-1" />
-          </div>
+          <input type="text" name="input-1" />
         </div>
         <div class="form-group">
-          <div class="form-group-2">
-            <input type="text" name="input-2" />
-          </div>
+          <input type="text" name="input-2" />
         </div>
         <div class="form-group">
-          <div class="form-group-2">
-            <input type="text" name="input-3" />
-          </div>
+          <input type="text" name="input-3" />
         </div>
         <div class="form-group">
-          <div class="form-group-2">
-            <input type="text" name="input-4" />
-          </div>
+          <input type="text" name="input-4" />
         </div>
         <div class="form-group">
-          <div class="form-group-2">
-            <input type="text" name="input-5" />
-          </div>
+          <input type="text" name="input-5" />
         </div>
       </form>
       <div id="container">
@@ -83,15 +73,8 @@
     <script src="fritos.js"></script>
 
     <script>
-      document.getElementById("hideAll").addEventListener("click", () => {
-        fritos(".box").hide();
-      });
-
-      document.getElementById("showForm").addEventListener("click", () => {
-        fritos("#my-form").hide();
-      });
-
-      fritos('input[type="text"]').raise(2);
+      fritos("form .form-group input").attrs("name", "input");
+      fritos("form .form-group input").attrs("class", "input");
 
       fritos(".moveable-item").animate(
         {
