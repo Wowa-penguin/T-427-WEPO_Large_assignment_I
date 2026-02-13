@@ -188,10 +188,44 @@
       // todo:
     }
     prune() {
-      // todo:
+      this.elements.forEach((element) => {
+        let parent = element.parentElement;
+        parent.replaceWith(element);
+      });
     }
+    /*
+     
+
+      function swapElements(obj1, obj2) {
+          Create a temporary marker element and insert it where obj1 is
+        var temp = document.createElement("div");
+        obj1.parentNode.insertBefore(temp, obj1);
+
+           Move obj1 to right before obj2
+        obj2.parentNode.insertBefore(obj1, obj2);
+
+           Move obj2 to right before where obj1 used to be (the temp marker)
+        temp.parentNode.insertBefore(obj2, temp);
+
+           Remove the temporary marker node
+        temp.parentNode.removeChild(temp);
+      } 
+    */
+
     raise(level) {
-      // todo:
+      let desiredLevel = level;
+      if (!level) desiredLevel = 1;
+
+      this.elements.forEach((element) => {
+        for (let i = 0; i < desiredLevel; i++) {
+          let parent = element.parentNode;
+          let tempElement = document.createElement("div");
+          element.parentNode.insertBefore(tempElement, element);
+          parent.parentNode.insertBefore(element, parent);
+          tempElement.remove();
+        }
+      });
+      return this;
     }
     attrs(attributeName, attributeValue) {
       // todo:
