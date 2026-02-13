@@ -3,18 +3,6 @@
     constructor(selector) {
       this.elements = document.querySelectorAll(selector);
     }
-    hide() {
-      this.elements.forEach((element) => {
-        element.style.display = "none";
-      });
-      return this;
-    }
-    show() {
-      this.elements.forEach((element) => {
-        element.style.display = "";
-      });
-      return this;
-    }
     parent(selector) {
       const parentArr = [];
       this.elements.forEach((element) => {
@@ -81,7 +69,6 @@
           }
         }
       }
-
       return this;
     }
     animate(styleProps, animation) {
@@ -185,7 +172,31 @@
         });
     }
     validation(properties) {
-      // todo:
+      const element = this.elements[0];
+      const result = {};
+
+      const childELements = element.querySelectorAll("input, textarea, select");
+      if (childELements.length === 0) return {};
+
+      childELements.forEach((child) => {
+        try {
+          let currProps = properties[child.name];
+          currProps.forEach((prop) => {
+            if (!prop.valid(child.value, element)) {
+              result[child.name] = prop.message;
+            }
+          });
+        } catch {
+          // * pass on error
+        }
+      });
+      return result;
+    }
+    hide() {
+      this.elements.forEach((element) => {
+        element.style.display = "none";
+      });
+      return this;
     }
     prune() {
       this.elements.forEach((element) => {
@@ -193,25 +204,6 @@
         parent.replaceWith(element);
       });
     }
-    /*
-     
-
-      function swapElements(obj1, obj2) {
-          Create a temporary marker element and insert it where obj1 is
-        var temp = document.createElement("div");
-        obj1.parentNode.insertBefore(temp, obj1);
-
-           Move obj1 to right before obj2
-        obj2.parentNode.insertBefore(obj1, obj2);
-
-           Move obj2 to right before where obj1 used to be (the temp marker)
-        temp.parentNode.insertBefore(obj2, temp);
-
-           Remove the temporary marker node
-        temp.parentNode.removeChild(temp);
-      } 
-    */
-
     raise(level) {
       let desiredLevel = level;
       if (!level) desiredLevel = 1;
