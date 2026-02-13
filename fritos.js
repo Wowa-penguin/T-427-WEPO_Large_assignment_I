@@ -237,7 +237,13 @@
       });
     }
     val(value) {
-      // todo:
+      if (!value) {
+        return this.elements[0].innerHTML;
+      } else {
+        this.elements.forEach((element) => {
+          element.innerHTML = value;
+        });
+      }
     }
   }
   global.fritos = function (selector) {

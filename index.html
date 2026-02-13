@@ -63,8 +63,6 @@
         <div id="item1">Item 1</div>
         <div id="item2">Item 2</div>
       </div>
-
-      <button onclick="performSwap()">Swap Elements</button>
     </main>
 
     <footer class="site-footer">
@@ -73,8 +71,10 @@
     <script src="fritos.js"></script>
 
     <script>
-      fritos("form .form-group input").attrs("name", "input");
-      fritos("form .form-group input").attrs("class", "input");
+      fritos('input[type="text"]').val("Default value");
+
+      // Returns the value of the first matching element.
+      // const value = fritos('input[type="text"]').val();
 
       fritos(".moveable-item").animate(
         {
