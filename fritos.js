@@ -82,7 +82,7 @@
       styleElement.innerHTML += `@keyframes fritosAnimation${nameNum} {\n`;
       styleElement.innerHTML += "100% {";
       for (const [key, value] of Object.entries(styleProps)) {
-        styleElement.innerHTML += `${key}: ${value}; `;
+        styleElement.innerHTML += `${key}: ${value};`;
       }
       styleElement.innerHTML += "}\n}\n";
 
